@@ -1,0 +1,46 @@
+{
+  "catalog_name": "Maomi Software Lab",
+  "catalog_version": 1,
+  "last_updated": "2026-12-03",
+  "apps": [
+    {
+      "id": "maomi-quiz-diary",
+      "name": "猫咪·刷题日记",
+      "category": "学习工具",
+      "platform": ["Android"],
+      "status": "existing-project",
+      "version": null,
+      "version_status": "待核验",
+      "detail_page": "apps/quiz-diary/",
+      "source_repository": "https://github.com/209597062-oss/maomi",
+      "download_url": null,
+      "download_status": "尚未登记经过验证的 APK"
+    },
+    {
+      "id": "inner-universe",
+      "name": "内在宇宙",
+      "category": "自我探索",
+      "platform": ["Android"],
+      "status": "source-prototype",
+      "version": null,
+      "version_status": "尚未发布正式版本",
+      "detail_page": "apps/inner-universe/",
+      "source_repository": null,
+      "download_url": null,
+      "download_status": "尚无经过验证的 APK"
+    },
+    {
+      "id": "tomorrow-civilization",
+      "name": "明日文明",
+      "category": "创作工具",
+      "platform": ["Android"],
+      "status": "planned",
+      "version": null,
+      "version_status": "尚未进入正式版本阶段",
+      "detail_page": "apps/tomorrow-civilization/",
+      "source_repository": null,
+      "download_url": null,
+      "download_status": "尚无安装包"
+    }
+  ]
+}
