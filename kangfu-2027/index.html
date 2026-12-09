@@ -20,7 +20,9 @@
       })();
     </script>
     <style>
-      /* ===== 小莫空间公用模板 v1：深色近黑深蓝底 + 科技蓝 ===== */
+      /* ===== 与私人版「考试复习打卡与进度」同一套设计（小莫空间公用模板 v1） =====
+         近黑深蓝底 + 科技蓝；卡片圆角 16 + 1px 描边 + 同款阴影；
+         字体三级：关键数字 900 大号蓝色 / 板块标题 700 / 说明 14px 灰色。 */
       :root {
         color-scheme: dark;
         --bg: #05080e;
@@ -28,21 +30,22 @@
         --surface-alt: #111b30;
         --text: #e9eff8;
         --dim: #8b9bb4;
-        --faint: #5d6f8c;
         --border: #1d2a45;
         --accent: #3d8bff;
         --on-accent: #ffffff;
         --accent-strong: #7db4ff;
         --accent-soft: rgba(61, 139, 255, 0.14);
+        --chart: #2f62b8;
         --ok: #34d399;
-        --ok-soft: rgba(52, 211, 153, 0.13);
+        --ok-soft: rgba(52, 211, 153, 0.14);
         --warn: #f5a524;
         --warn-soft: rgba(245, 165, 36, 0.13);
+        --danger: #f87171;
         --radius: 16px;
         --shadow-card: 0 10px 32px rgba(0, 0, 0, 0.38);
         --shadow-nav: 0 12px 32px rgba(0, 0, 0, 0.5);
-        --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
-          "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+        --font: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", system-ui, sans-serif;
       }
       * { box-sizing: border-box; }
       [hidden] { display: none !important; }
@@ -59,7 +62,7 @@
       }
       .tnum { font-variant-numeric: tabular-nums; }
 
-      /* ===== 按压反馈（全站统一）：按下缩小 + 提亮，松手回弹 ===== */
+      /* ===== 按压反馈（与私人版一致）：按下缩小 + 提亮 + 边框变蓝，松手回弹 ===== */
       button {
         -webkit-tap-highlight-color: transparent;
         font-family: inherit;
@@ -82,47 +85,53 @@
         border-color: var(--accent);
         box-shadow: 0 0 0 2px var(--accent), var(--shadow-card);
       }
-      button, [role="button"] { min-height: 2.25rem; }
+      button, [role="button"] { min-height: 2rem; }
 
-      /* ===== 顶部悬浮胶囊导航 ===== */
+      /* ===== 顶部悬浮胶囊导航（与私人版同款：26px 圆角、可换行、毛玻璃） ===== */
       .topnav {
         position: fixed;
-        top: calc(env(safe-area-inset-top, 0px) + 10px);
-        left: 50%;
-        transform: translateX(-50%);
+        inset: 0 0 auto 0;
         z-index: 50;
+        padding: env(safe-area-inset-top, 0px) 16px 0;
+      }
+      .topnav-inner {
+        margin: 10px auto 0;
         display: flex;
+        width: fit-content;
+        max-width: 100%;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
         gap: 4px;
-        padding: 5px;
-        max-width: calc(100vw - 20px);
+        padding: 6px;
         background: rgba(10, 16, 29, 0.88);
         border: 1px solid var(--border);
-        border-radius: 999px;
+        border-radius: 26px;
         box-shadow: var(--shadow-nav);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
       }
       .topnav button {
         border: 1px solid transparent;
         background: transparent;
         color: var(--dim);
-        font-size: 14px;
-        font-weight: 600;
-        padding: 7px 14px;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 6px 12px;
         border-radius: 999px;
         white-space: nowrap;
-        min-height: 2.25rem;
       }
+      .topnav button:not(.active):hover { background: var(--surface-alt); color: var(--text); }
       .topnav button.active {
         background: var(--accent);
         color: var(--on-accent);
+        font-weight: 600;
       }
-      @media (max-width: 480px) {
-        .topnav { gap: 2px; padding: 4px; }
-        .topnav button { padding: 7px 10px; font-size: 13px; }
+      @media (min-width: 640px) {
+        .topnav button { padding: 8px 14px; font-size: 14px; }
       }
 
-      /* ===== 界面切换：整屏切换，新界面淡入 + 从右滑入落定 ===== */
+      /* ===== 界面切换（与私人版一致）：淡入 + 从右滑入 26px，300ms 带轻微回弹 ===== */
       @keyframes view-enter {
         from { opacity: 0; transform: translateX(26px); }
         to { opacity: 1; transform: translateX(0); }
@@ -135,87 +144,113 @@
       }
 
       .page {
-        max-width: 760px;
+        max-width: 768px;
         margin: 0 auto;
-        padding: calc(env(safe-area-inset-top, 0px) + 76px) 16px 40px;
+        padding: calc(env(safe-area-inset-top, 0px) + 96px) 16px 48px;
       }
 
-      /* ===== 通用组件 ===== */
+      /* ===== 通用组件（与私人版同款） ===== */
       .card {
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: var(--radius);
         box-shadow: var(--shadow-card);
-        padding: 18px;
+        padding: 16px;
       }
-      .card + .card { margin-top: 14px; }
-      h1 { font-size: 22px; line-height: 1.35; margin: 0 0 4px; font-weight: 800; }
-      h2 { font-size: 18px; line-height: 1.4; margin: 0 0 10px; font-weight: 700; }
-      h3 { font-size: 16px; line-height: 1.45; margin: 0 0 6px; font-weight: 700; }
+      @media (min-width: 640px) { .card { padding: 20px; } }
+      .mt-card { margin-top: 20px; }
       p { margin: 0; }
       .dim { color: var(--dim); }
-      .small { font-size: 13px; }
-      .pill {
+      .intro { font-size: 14px; line-height: 1.625; color: var(--dim); }
+      .h3 { font-size: 16px; line-height: 24px; font-weight: 700; margin: 0; }
+
+      /* 板块标题：20px 粗体 + 左侧蓝色竖条（私人版 SectionTitle） */
+      .sec-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+        line-height: 28px;
+        font-weight: 700;
+        margin: 0;
+      }
+      .sec-title::before {
+        content: "";
+        flex: none;
+        width: 6px;
+        height: 20px;
+        border-radius: 999px;
+        background: var(--accent);
+      }
+
+      /* 状态徽章（私人版 StatusBadge）：进行中=实心蓝、已结束=绿、未开始=灰 */
+      .badge {
         display: inline-flex;
         align-items: center;
-        padding: 3px 10px;
         border-radius: 999px;
-        font-size: 12.5px;
-        font-weight: 700;
-        background: var(--accent-soft);
-        color: var(--accent-strong);
+        padding: 2px 10px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 600;
         white-space: nowrap;
       }
-      .pill.ok { background: var(--ok-soft); color: var(--ok); }
-      .pill.warn { background: var(--warn-soft); color: var(--warn); }
-      .pill.grey { background: rgba(139, 155, 180, 0.14); color: var(--dim); }
+      .badge.solid { background: var(--accent); color: var(--on-accent); }
+      .badge.ok { background: var(--ok-soft); color: var(--ok); }
+      .badge.grey { background: var(--surface-alt); color: var(--dim); font-weight: 500; }
 
+      /* 回到总览（私人版同款灰色胶囊） */
       .back-btn {
+        margin-top: 20px;
         display: inline-flex;
         align-items: center;
         gap: 6px;
         background: var(--surface);
         border: 1px solid var(--border);
-        color: var(--accent-strong);
+        color: var(--dim);
         font-size: 14px;
-        font-weight: 700;
+        font-weight: 500;
         padding: 8px 14px;
         border-radius: 999px;
-        margin-bottom: 14px;
-        min-height: 2.5rem;
-      }
-      .back-btn svg { flex: none; }
-
-      /* ===== 总览 ===== */
-      .hero {
-        background: linear-gradient(160deg, #0d1730 0%, var(--surface) 62%);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
         box-shadow: var(--shadow-card);
-        padding: 22px 18px 18px;
       }
-      .hero-label { font-size: 13.5px; color: var(--dim); font-weight: 600; }
-      .count-row { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 4px; }
-      .count-num {
-        font-size: 64px;
-        line-height: 1.05;
-        font-weight: 900;
-        color: var(--accent);
-        letter-spacing: -1px;
-      }
-      .count-unit { font-size: 20px; font-weight: 700; color: var(--text); }
-      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-      .hero-next {
-        margin-top: 14px;
-        padding-top: 12px;
-        border-top: 1px solid var(--border);
-        font-size: 14px;
-        color: var(--dim);
-      }
-      .hero-next strong { color: var(--text); }
 
-      .entry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
-      @media (max-width: 430px) { .entry-grid { grid-template-columns: 1fr; } }
+      /* ===== 总览 · 倒计时大卡（私人版 Hero 同构） ===== */
+      .hero-label { font-size: 14px; line-height: 20px; color: var(--dim); }
+      .count-row { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 12px; }
+      .count-num { font-size: 60px; line-height: 1; font-weight: 900; color: var(--accent); }
+      .count-unit { padding-bottom: 4px; font-size: 20px; line-height: 28px; font-weight: 700; }
+      .hero-desc { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--dim); }
+
+      /* 当前焦点内嵌框（私人版同款：surface-alt 底、12px 标签 + 18px 粗体） */
+      .focus-box { margin-top: 20px; background: var(--surface-alt); border-radius: 12px; padding: 14px; }
+      .focus-label { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--dim); }
+      .focus-value { margin-top: 4px; font-size: 18px; line-height: 28px; font-weight: 700; }
+
+      /* 今日节奏（占私人版「今日进度」的位置） */
+      .today-block { margin-top: 20px; }
+      .today-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+      .today-label { font-size: 14px; line-height: 20px; font-weight: 600; }
+      .today-num { font-size: 24px; line-height: 32px; font-weight: 900; color: var(--accent); }
+      .today-total { font-size: 14px; color: var(--dim); }
+      .steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+      .steps li { display: flex; gap: 12px; }
+      .step-n {
+        flex: none; width: 24px; height: 24px; border-radius: 50%;
+        background: var(--accent-soft); color: var(--accent-strong);
+        font-size: 12px; font-weight: 700;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .step-t { font-size: 14px; line-height: 20px; font-weight: 500; }
+      .step-d { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--dim); }
+
+      /* 下一个关键节点卡（私人版同构） */
+      .next-label { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--dim); }
+      .next-line { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+      .next-title { font-size: 20px; line-height: 28px; font-weight: 700; }
+      .next-meta { font-size: 14px; line-height: 20px; color: var(--dim); }
+
+      /* 入口卡（私人版同款：2 列、末卡整行、标题右箭头、无图标） */
+      .entry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
       .entry-card {
         text-align: left;
         background: var(--surface);
@@ -226,116 +261,77 @@
         color: var(--text);
         width: 100%;
       }
-      .entry-card .entry-title { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-      .entry-card .entry-desc { font-size: 13.5px; color: var(--dim); margin-top: 4px; line-height: 1.55; }
-      .entry-card svg { color: var(--accent); flex: none; }
+      .entry-card:active { background: var(--surface-alt); }
+      .entry-top { display: flex; align-items: center; justify-content: space-between; font-size: 16px; line-height: 24px; font-weight: 700; }
+      .entry-arrow { color: var(--accent-strong); }
+      .entry-desc { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--dim); }
+      .entry-wide { grid-column: span 2; }
 
-      .today-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 9px; }
-      .today-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; }
-      .step-dot {
-        flex: none;
-        width: 22px; height: 22px;
-        border-radius: 50%;
-        background: var(--accent-soft);
-        color: var(--accent-strong);
-        font-size: 12.5px; font-weight: 800;
-        display: inline-flex; align-items: center; justify-content: center;
-        margin-top: 2px;
-      }
+      /* ===== 节奏表（私人版同构：单卡内嵌列表） ===== */
+      .phase-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+      .phase-item { border: 1px solid var(--border); border-radius: 12px; background: var(--bg); padding: 14px; }
+      .phase-item.current { border-color: var(--accent); background: var(--accent-soft); }
+      .phase-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+      .phase-name { font-size: 16px; line-height: 24px; font-weight: 700; }
+      .phase-range { font-size: 14px; color: var(--dim); }
+      .phase-badge { margin-left: auto; }
+      .phase-item ul { margin: 4px 0 0; padding-left: 18px; color: var(--dim); font-size: 14px; line-height: 20px; }
+      .phase-item ul li { margin: 2px 0; }
+      .phase-item ul li strong { color: var(--text); }
 
-      /* ===== 节奏表 ===== */
-      .phase-card { position: relative; }
-      .phase-card.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-card); }
-      .phase-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-      .phase-head h3 { margin: 0; }
-      .phase-card ul { margin: 8px 0 0; padding-left: 18px; color: var(--dim); font-size: 14.5px; }
-      .phase-card ul li { margin: 3px 0; }
-      .phase-card ul li strong { color: var(--text); }
+      .energy-box { margin-top: 12px; border-radius: 12px; background: var(--surface-alt); padding: 10px 14px; font-size: 14px; line-height: 20px; color: var(--dim); }
+      .energy-box strong { color: var(--text); }
 
-      .rot-row {
-        display: grid;
-        grid-template-columns: 52px 1fr auto;
-        gap: 10px;
-        align-items: center;
-        padding: 10px 12px;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        background: var(--surface-alt);
-      }
-      .rot-row + .rot-row { margin-top: 8px; }
-      .rot-row .wk { font-weight: 800; font-size: 13.5px; color: var(--dim); }
-      .rot-row .subj { font-weight: 700; font-size: 15px; }
-      .rot-row .dt { font-size: 12.5px; color: var(--faint); }
-      .rot-row.current { border-color: var(--accent); background: var(--accent-soft); }
-      .rot-row.current .wk { color: var(--accent-strong); }
+      .rot-list { list-style: none; margin: 8px 0 0; padding: 0; }
+      .rot-item { border-radius: 12px; padding: 10px 12px; }
+      .rot-item.current { background: var(--accent-soft); }
+      .rot-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; font-weight: 500; }
+      .rot-sub { display: block; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--dim); }
 
-      .bar-row { display: grid; grid-template-columns: 104px 1fr 44px; gap: 10px; align-items: center; margin-top: 10px; }
-      .bar-row .bl { font-size: 14px; font-weight: 600; }
-      .bar-track { height: 10px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border); overflow: hidden; }
-      .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
-      .bar-row .bv { font-size: 14px; font-weight: 800; color: var(--accent-strong); text-align: right; }
-
-      /* ===== 每日节奏 ===== */
-      .day-step { display: flex; gap: 12px; }
-      .day-step + .day-step { margin-top: 16px; }
-      .day-step .n {
-        flex: none; width: 30px; height: 30px; border-radius: 50%;
-        background: var(--accent); color: #fff; font-weight: 800; font-size: 15px;
-        display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
-      }
-      .day-step p { font-size: 14.5px; color: var(--dim); }
-      .day-step p strong { color: var(--text); }
+      /* ===== 每日模板 · 滚动回炉（内嵌黑底框，私人版内嵌框同款） ===== */
       .roll-flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
       .roll-node {
-        background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px;
+        background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
         padding: 8px 12px; font-size: 14px; font-weight: 700; text-align: center;
       }
-      .roll-node span { display: block; font-size: 12px; color: var(--dim); font-weight: 600; }
-      .roll-arrow { color: var(--faint); font-weight: 800; }
+      .roll-node span { display: block; font-size: 12px; color: var(--dim); font-weight: 500; }
+      .roll-arrow { color: var(--dim); font-weight: 700; }
 
-      /* ===== 保命清单 ===== */
-      .subj-card h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-      .chip {
-        background: var(--surface-alt); border: 1px solid var(--border); border-radius: 999px;
-        padding: 5px 12px; font-size: 13.5px; font-weight: 600;
-      }
-      .subj-note { font-size: 14px; color: var(--dim); margin-top: 10px; }
-      .case-flow { display: grid; gap: 8px; margin-top: 10px; }
-      .case-step {
-        display: flex; gap: 10px; align-items: center;
-        background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
-      }
-      .case-step .cn {
-        flex: none; width: 24px; height: 24px; border-radius: 8px;
-        background: var(--accent-soft); color: var(--accent-strong);
-        font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
-      }
-      .case-step .ct { font-weight: 700; font-size: 15px; }
-      .case-step .cd { font-size: 13px; color: var(--dim); }
+      /* ===== 保命清单（私人版四科进度卡同构） ===== */
+      .card-stack { display: grid; gap: 12px; margin-top: 12px; }
+      .subj-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
+      .subj-name { font-size: 18px; line-height: 28px; font-weight: 700; margin: 0; }
+      .subj-pct { text-align: right; }
+      .subj-pct .num { font-size: 24px; line-height: 32px; font-weight: 900; color: var(--accent); }
+      .subj-pct .cap { font-size: 12px; line-height: 16px; color: var(--dim); }
+      .bar-track { margin-top: 8px; height: 10px; border-radius: 999px; background: var(--surface-alt); overflow: hidden; }
+      .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+      .disc { margin: 8px 0 0; padding-left: 20px; color: var(--dim); font-size: 14px; line-height: 20px; }
+      .disc li { margin: 2px 0; }
+      .subj-note { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--dim); }
+      .subj-note strong { color: var(--text); }
 
-      /* ===== 关键日期 ===== */
-      .tl { position: relative; margin-top: 6px; }
-      .tl-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
-      .tl-item:last-child { border-bottom: none; }
-      .tl-date { flex: none; width: 118px; font-weight: 800; font-size: 14px; color: var(--accent-strong); }
-      .tl-body { font-size: 14.5px; }
-      .tl-body .dim { font-size: 13.5px; }
-      .tl-item.next .tl-date { color: var(--warn); }
+      /* ===== 案例五步法（私人版同款：蓝底小块 + 箭头横向流程） ===== */
+      .chip-flow { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
+      .chip-flow .cf-step { background: var(--accent-soft); color: var(--accent-strong); border-radius: 8px; padding: 4px 8px; font-weight: 500; }
+      .chip-flow .cf-arrow { color: var(--dim); }
+
+      /* ===== 关键日期（私人版同构：分隔线列表） ===== */
+      .divide { list-style: none; margin: 4px 0 0; padding: 0; }
+      .divide > li { padding: 8px 0; }
+      .divide > li + li { border-top: 1px solid var(--border); }
+      .ms-row { display: flex; gap: 12px; align-items: baseline; }
+      .ms-date { flex: none; width: 112px; font-size: 14px; line-height: 20px; }
+      .ms-title { font-size: 14px; line-height: 20px; font-weight: 500; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .ms-desc { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--dim); }
       @media (max-width: 430px) {
-        .tl-item { flex-direction: column; gap: 2px; }
-        .tl-date { width: auto; }
+        .ms-row { flex-direction: column; gap: 2px; }
+        .ms-date { width: auto; }
       }
 
-      .foot {
-        margin-top: 26px;
-        text-align: center;
-        font-size: 12.5px;
-        color: var(--faint);
-        line-height: 1.7;
-      }
+      .foot { margin-top: 24px; text-align: center; font-size: 12px; line-height: 1.7; color: var(--dim); }
 
-      /* ===== 小组件（一眼版） ===== */
+      /* ===== 小组件（一眼版，保持不变） ===== */
       #widget { display: none; }
       html[data-hatch-view="widget"] #app { display: none; }
       html[data-hatch-view="widget"] body { background: transparent; padding: 0; overflow: hidden; }
@@ -401,180 +397,149 @@
     <!-- ================= 主应用 ================= -->
     <div id="app">
       <nav class="topnav" aria-label="界面切换">
-        <button type="button" data-nav="home" class="active">总览</button>
-        <button type="button" data-nav="plan">节奏表</button>
-        <button type="button" data-nav="daily">每日节奏</button>
-        <button type="button" data-nav="core">保命清单</button>
-        <button type="button" data-nav="dates">关键日期</button>
+        <div class="topnav-inner">
+          <button type="button" data-nav="home" class="active">总览</button>
+          <button type="button" data-nav="plan">节奏表</button>
+          <button type="button" data-nav="daily">每日模板</button>
+          <button type="button" data-nav="core">保命清单</button>
+          <button type="button" data-nav="case">案例五步法</button>
+          <button type="button" data-nav="dates">关键日期</button>
+        </div>
       </nav>
 
       <!-- ========== 总览 ========== -->
       <main class="page view active" id="view-home">
-        <section class="hero">
-          <div class="hero-label">2027 年康复医学治疗技术（士）· 距考试还有</div>
+        <section class="card" aria-label="考试倒计时与今日节奏">
+          <p class="hero-label">2027 年度康复医学治疗技术（士）</p>
           <div class="count-row">
             <span class="count-num tnum" id="daysLeft">—</span>
-            <span class="count-unit">天</span>
+            <span class="count-unit" id="countUnit">天后开考</span>
           </div>
-          <p class="dim small">按最早场次 2027 年 4 月 10 日计 · 人机对话，具体场次以准考证为准</p>
-          <div class="hero-meta">
-            <span class="pill" id="phasePill">当前阶段：—</span>
-            <span class="pill grey" id="focusPill">本周主攻：—</span>
+          <p class="hero-desc">按最早场次 2027 年 4 月 10 日计 · 人机对话，具体场次以准考证为准</p>
+
+          <div class="focus-box">
+            <p class="focus-label">当前焦点 · 节奏表</p>
+            <p class="focus-value" id="focusValue">—</p>
           </div>
-          <div class="hero-next" id="nextDate">下一个关键节点：—</div>
+
+          <div class="today-block">
+            <div class="today-head">
+              <span class="today-label">今日节奏</span>
+              <span class="tnum"><span class="today-num">4</span> <span class="today-total">步固定动作</span></span>
+            </div>
+            <ol class="steps">
+              <li><span class="step-n">1</span><div><p class="step-t">看书补知识点 30–60 分钟</p><p class="step-d">只看本周主攻科的对应章节</p></div></li>
+              <li><span class="step-n">2</span><div><p class="step-t">刷题保底 100 题</p><p class="step-d">做完立刻对答案、标出错题</p></div></li>
+              <li><span class="step-n">3</span><div><p class="step-t">错题手抄</p><p class="step-d">只记错因和没掌握的知识点，不抄题干，按卷分开</p></div></li>
+              <li><span class="step-n">4</span><div><p class="step-t">睡前回炉</p><p class="step-d">翻次日 / 第 4 / 7 / 15 日到期的旧错题</p></div></li>
+            </ol>
+          </div>
         </section>
 
-        <section class="card" style="margin-top:14px">
-          <h2>今天就四件事</h2>
-          <ul class="today-list">
-            <li><span class="step-dot">1</span><span><strong>看书补知识点</strong> 30–60 分钟，只看本周主攻科的对应章节</span></li>
-            <li><span class="step-dot">2</span><span><strong>刷题保底 100 题</strong>，做完立刻对答案、标出错题</span></li>
-            <li><span class="step-dot">3</span><span><strong>错题手抄</strong>：只记错因和没掌握的知识点，不抄题干，按卷分开</span></li>
-            <li><span class="step-dot">4</span><span><strong>睡前回炉</strong>：翻次日 / 第 4 / 7 / 15 日到期的旧错题</span></li>
-          </ul>
+        <section class="card mt-card" aria-label="下一个关键节点">
+          <p class="next-label">下一个关键节点</p>
+          <p class="next-line">
+            <span class="next-title" id="nextTitle">—</span>
+            <span class="next-meta tnum" id="nextMeta">—</span>
+          </p>
         </section>
 
-        <div class="entry-grid">
+        <nav class="entry-grid" aria-label="子界面入口">
           <button type="button" class="entry-card" data-go="plan">
-            <span class="entry-title">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
-              三阶段节奏表
-            </span>
+            <span class="entry-top">节奏表 <span class="entry-arrow" aria-hidden="true">→</span></span>
             <span class="entry-desc">系统轮转 → 套卷强化 → 冲刺收官，附按周轮转表和四科精力配比</span>
           </button>
           <button type="button" class="entry-card" data-go="daily">
-            <span class="entry-title">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              每日节奏模板
-            </span>
+            <span class="entry-top">每日模板 <span class="entry-arrow" aria-hidden="true">→</span></span>
             <span class="entry-desc">每天四步的固定动作，加上错题次日 / 4 / 7 / 15 日滚动回炉</span>
           </button>
           <button type="button" class="entry-card" data-go="core">
-            <span class="entry-title">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.2-7 10-3.8-1.8-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-              保命章节清单
-            </span>
-            <span class="entry-desc">四科高频章节先保住，附案例题五步法，时间不够时照单抓重点</span>
+            <span class="entry-top">保命清单 <span class="entry-arrow" aria-hidden="true">→</span></span>
+            <span class="entry-desc">四科高频章节先保住，时间不够时照单抓重点</span>
           </button>
-          <button type="button" class="entry-card" data-go="dates">
-            <span class="entry-title">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
-              关键日期
-            </span>
+          <button type="button" class="entry-card" data-go="case">
+            <span class="entry-top">案例五步法 <span class="entry-arrow" aria-hidden="true">→</span></span>
+            <span class="entry-desc">实践能力案例题的固定答题路径：读病史 → 定诊断 → 列障碍 → 选评定 → 定方案</span>
+          </button>
+          <button type="button" class="entry-card entry-wide" data-go="dates">
+            <span class="entry-top">关键日期 <span class="entry-arrow" aria-hidden="true">→</span></span>
             <span class="entry-desc">报名、缴费、准考证、考试的全国统一官方时间，一个都别错过</span>
           </button>
-        </div>
+        </nav>
 
         <p class="foot">方法来自一位考生的备考实践，祝顺利拿证。</p>
       </main>
 
       <!-- ========== 节奏表 ========== -->
       <main class="page view" id="view-plan">
-        <button type="button" class="back-btn" data-go="home">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-          回到总览
-        </button>
-        <h1>三阶段节奏表</h1>
-        <p class="dim small" style="margin-bottom:14px">骨架不动、每周滚动：先把四科轮转两轮打底，再用套卷把速度和正确率练出来，最后只收错题。</p>
+        <button type="button" class="back-btn" data-go="home">← 回到总览</button>
+        <section class="card mt-card">
+          <h2 class="sec-title">三阶段节奏表</h2>
+          <p class="intro" style="margin-top:8px">骨架不动、每周滚动：先把四科轮转两轮打底，再用套卷把速度和正确率练出来，最后只收错题。</p>
 
-        <section class="card phase-card" data-phase="1">
-          <div class="phase-head">
-            <h3>第一阶段 · 系统轮转期</h3>
-            <span class="pill grey">12 月中旬 — 2 月中旬</span>
-            <span class="pill" data-current-tag hidden>当前阶段</span>
-          </div>
-          <ul>
-            <li><strong>每周主攻一科</strong>，四科轮转两轮（共 8 周），第 9 周机动补弱</li>
-            <li>每天按「每日节奏模板」走：看书补点 + 刷题 100 + 错题手抄 + 睡前回炉</li>
-            <li>这一阶段不求快，求<strong>覆盖全</strong>：大纲章节至少完整过一遍</li>
-          </ul>
-        </section>
+          <ol class="phase-list">
+            <li class="phase-item" data-phase="1">
+              <div class="phase-head">
+                <span class="phase-name">1. 系统轮转期</span>
+                <span class="phase-range tnum">12 月中旬 — 2 月中旬</span>
+                <span class="phase-badge"><span class="badge grey" data-badge>未开始</span></span>
+              </div>
+              <ul>
+                <li><strong>每周主攻一科</strong>，四科轮转两轮（共 8 周），第 9 周机动补弱</li>
+                <li>每天按「每日节奏模板」走：看书补点 + 刷题 100 + 错题手抄 + 睡前回炉</li>
+                <li>这一阶段不求快，求<strong>覆盖全</strong>：大纲章节至少完整过一遍</li>
+              </ul>
+            </li>
+            <li class="phase-item" data-phase="2">
+              <div class="phase-head">
+                <span class="phase-name">2. 套卷强化期</span>
+                <span class="phase-range tnum">2 月中旬 — 3 月底</span>
+                <span class="phase-badge"><span class="badge grey" data-badge>未开始</span></span>
+              </div>
+              <ul>
+                <li><strong>每周 2 套限时模拟卷</strong>，按正式考试时长掐表，练答题节奏</li>
+                <li>每套卷的错题当天进手抄本，随后<strong>二刷、三刷</strong>滚动回炉</li>
+                <li>反复错的章节回到「保命清单」，把对应知识点重新看书补齐</li>
+              </ul>
+            </li>
+            <li class="phase-item" data-phase="3">
+              <div class="phase-head">
+                <span class="phase-name">3. 冲刺收官期</span>
+                <span class="phase-range tnum">考前两周</span>
+                <span class="phase-badge"><span class="badge grey" data-badge>未开始</span></span>
+              </div>
+              <ul>
+                <li><strong>只刷错题、只看解析</strong>，不再开新题、不再啃新章节</li>
+                <li>按滚动回炉表把手抄错因本完整清一遍</li>
+                <li>考前 3 天只翻错因本和保命清单，作息向考试时间靠拢</li>
+              </ul>
+            </li>
+          </ol>
 
-        <section class="card phase-card" data-phase="2">
-          <div class="phase-head">
-            <h3>第二阶段 · 套卷强化期</h3>
-            <span class="pill grey">2 月中旬 — 3 月底</span>
-            <span class="pill" data-current-tag hidden>当前阶段</span>
-          </div>
-          <ul>
-            <li><strong>每周 2 套限时模拟卷</strong>，按正式考试时长掐表，练答题节奏</li>
-            <li>每套卷的错题当天进手抄本，随后<strong>二刷、三刷</strong>滚动回炉</li>
-            <li>反复错的章节回到「保命清单」，把对应知识点重新看书补齐</li>
-          </ul>
-        </section>
+          <p class="energy-box">精力分配参考：<strong>专业知识 35% · 专业实践能力 25% · 基础知识 25% · 相关专业知识 15%</strong>（专业知识题量与难度权重最高，多给时间；相关专业知识多为记忆型内容，靠轮转和回炉保持手感即可）</p>
 
-        <section class="card phase-card" data-phase="3">
-          <div class="phase-head">
-            <h3>第三阶段 · 冲刺收官期</h3>
-            <span class="pill grey">考前两周</span>
-            <span class="pill" data-current-tag hidden>当前阶段</span>
-          </div>
-          <ul>
-            <li><strong>只刷错题、只看解析</strong>，不再开新题、不再啃新章节</li>
-            <li>按滚动回炉表把手抄错因本完整清一遍</li>
-            <li>考前 3 天只翻错因本和保命清单，作息向考试时间靠拢</li>
-          </ul>
-        </section>
-
-        <section class="card">
-          <h2>按周轮转表（第一阶段示例）</h2>
-          <div id="rotTable"></div>
-          <p class="dim small" style="margin-top:10px">轮转顺序固定：基础知识 → 相关专业知识 → 专业知识 → 专业实践能力。某周没跟上不要跳科，顺延一周即可，顺序别乱。</p>
-        </section>
-
-        <section class="card">
-          <h2>四科精力配比（参考）</h2>
-          <div class="bar-row"><span class="bl">专业知识</span><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div><span class="bv tnum">35%</span></div>
-          <div class="bar-row"><span class="bl">专业实践能力</span><div class="bar-track"><div class="bar-fill" style="width:25%"></div></div><span class="bv tnum">25%</span></div>
-          <div class="bar-row"><span class="bl">基础知识</span><div class="bar-track"><div class="bar-fill" style="width:25%"></div></div><span class="bv tnum">25%</span></div>
-          <div class="bar-row"><span class="bl">相关专业知识</span><div class="bar-track"><div class="bar-fill" style="width:15%"></div></div><span class="bv tnum">15%</span></div>
-          <p class="dim small" style="margin-top:12px">专业知识题量与难度权重最高，多给时间；相关专业知识多为记忆型内容，靠轮转和回炉保持手感即可。</p>
+          <h3 class="h3" style="margin-top:24px">按周轮转表（第一阶段示例）</h3>
+          <ul class="rot-list" id="rotTable"></ul>
+          <p class="intro" style="margin-top:8px">轮转顺序固定：基础知识 → 相关专业知识 → 专业知识 → 专业实践能力。某周没跟上不要跳科，顺延一周即可，顺序别乱。</p>
         </section>
       </main>
 
-      <!-- ========== 每日节奏 ========== -->
+      <!-- ========== 每日模板 ========== -->
       <main class="page view" id="view-daily">
-        <button type="button" class="back-btn" data-go="home">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-          回到总览
-        </button>
-        <h1>每日节奏模板</h1>
-        <p class="dim small" style="margin-bottom:14px">每天固定四步，不用临时想「今天学什么」。状态差的日子可以减量，但四步的顺序别省。</p>
+        <button type="button" class="back-btn" data-go="home">← 回到总览</button>
+        <section class="card mt-card">
+          <h2 class="sec-title">每日节奏模板</h2>
+          <p class="intro" style="margin-top:8px">每天固定四步，不用临时想「今天学什么」。状态差的日子可以减量，但四步的顺序别省。</p>
 
-        <section class="card">
-          <div class="day-step">
-            <span class="n">1</span>
-            <div>
-              <h3>看书补知识点 · 30–60 分钟</h3>
-              <p>只看<strong>本周主攻科</strong>的对应章节，先把概念和要点过一遍，再去刷题——带着问题刷题，错得才有价值。</p>
-            </div>
-          </div>
-          <div class="day-step">
-            <span class="n">2</span>
-            <div>
-              <h3>刷题保底 100 题</h3>
-              <p>以章节题为主，做完<strong>立刻对答案</strong>。分数低很正常：首刷本来就是摸底，真正的水位看后面错题能修回多少。</p>
-            </div>
-          </div>
-          <div class="day-step">
-            <span class="n">3</span>
-            <div>
-              <h3>当天错题手抄</h3>
-              <p>只记两样：<strong>错因</strong>（概念没懂 / 记混了 / 审题漏条件）和<strong>没掌握的知识点</strong>。不抄题干、不抄选项，按卷子分开装订，方便整卷回炉。</p>
-            </div>
-          </div>
-          <div class="day-step">
-            <span class="n">4</span>
-            <div>
-              <h3>睡前错题滚动回炉</h3>
-              <p>睡前 10 分钟翻今天到期的旧错题。错题不是抄完就完事，要按固定间隔反复见面，直到连续两次都对才算过关。</p>
-            </div>
-          </div>
-        </section>
+          <ol class="steps" style="margin-top:16px">
+            <li><span class="step-n">1</span><div><p class="step-t">看书补知识点 · 30–60 分钟</p><p class="step-d">只看<strong style="color:var(--text)">本周主攻科</strong>的对应章节，先把概念和要点过一遍，再去刷题——带着问题刷题，错得才有价值。</p></div></li>
+            <li><span class="step-n">2</span><div><p class="step-t">刷题保底 100 题</p><p class="step-d">以章节题为主，做完<strong style="color:var(--text)">立刻对答案</strong>。分数低很正常：首刷本来就是摸底，真正的水位看后面错题能修回多少。</p></div></li>
+            <li><span class="step-n">3</span><div><p class="step-t">当天错题手抄</p><p class="step-d">只记两样：<strong style="color:var(--text)">错因</strong>（概念没懂 / 记混了 / 审题漏条件）和<strong style="color:var(--text)">没掌握的知识点</strong>。不抄题干、不抄选项，按卷子分开装订，方便整卷回炉。</p></div></li>
+            <li><span class="step-n">4</span><div><p class="step-t">睡前错题滚动回炉</p><p class="step-d">睡前 10 分钟翻今天到期的旧错题。错题不是抄完就完事，要按固定间隔反复见面，直到连续两次都对才算过关。</p></div></li>
+          </ol>
 
-        <section class="card">
-          <h2>错题滚动回炉节奏</h2>
-          <p class="dim" style="font-size:14.5px">一道错题从抄进本子那天起，在下面四个时间点各翻一遍：</p>
+          <h3 class="h3" style="margin-top:24px">错题滚动回炉节奏</h3>
+          <p class="intro" style="margin-top:8px">一道错题从抄进本子那天起，在下面四个时间点各翻一遍：</p>
           <div class="roll-flow">
             <div class="roll-node">次日<span>第 1 天</span></div>
             <span class="roll-arrow">→</span>
@@ -584,126 +549,171 @@
             <span class="roll-arrow">→</span>
             <div class="roll-node">第 15 日<span>最后确认</span></div>
           </div>
-          <p class="dim small" style="margin-top:12px">回炉时先自己默想答案再看解析；又错了就重新计时，从次日再走一轮。手抄本按日期排好，每天睡前按日期往前翻即可。</p>
+          <p class="intro" style="margin-top:12px">回炉时先自己默想答案再看解析；又错了就重新计时，从次日再走一轮。手抄本按日期排好，每天睡前按日期往前翻即可。</p>
         </section>
       </main>
 
       <!-- ========== 保命清单 ========== -->
       <main class="page view" id="view-core">
-        <button type="button" class="back-btn" data-go="home">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-          回到总览
-        </button>
-        <h1>保命章节清单</h1>
-        <p class="dim small" style="margin-bottom:14px">四科的高频章节。时间不够时先保住这些——它们在历年题里反复出现，是性价比最高的部分。</p>
+        <button type="button" class="back-btn" data-go="home">← 回到总览</button>
+        <section style="margin-top:20px">
+          <h2 class="sec-title">保命章节清单</h2>
+          <p class="intro" style="margin-top:8px">四科的高频章节。时间不够时先保住这些——它们在历年题里反复出现，是性价比最高的部分。</p>
 
-        <section class="card subj-card">
-          <h3>基础知识 <span class="pill grey">精力 25%</span></h3>
-          <div class="chips">
-            <span class="chip">肌学</span>
-            <span class="chip">关节学</span>
-            <span class="chip">神经生理学</span>
-            <span class="chip">运动学</span>
-            <span class="chip">人体发育学</span>
+          <div class="card-stack">
+            <section class="card">
+              <div class="subj-head">
+                <h3 class="subj-name">基础知识</h3>
+                <div class="subj-pct"><span class="num tnum">25%</span><p class="cap">精力占比</p></div>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
+              <ul class="disc">
+                <li>肌学</li>
+                <li>关节学</li>
+                <li>神经生理学</li>
+                <li>运动学</li>
+                <li>人体发育学</li>
+              </ul>
+              <p class="subj-note">肌肉起止点与神经支配、关节结构与运动方向、发育里程碑是最爱考的细节，多用对比表记。</p>
+            </section>
+
+            <section class="card">
+              <div class="subj-head">
+                <h3 class="subj-name">相关专业知识</h3>
+                <div class="subj-pct"><span class="num tnum">15%</span><p class="cap">精力占比</p></div>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:15%"></div></div>
+              <ul class="disc">
+                <li>脑卒中</li>
+                <li>脊髓损伤</li>
+                <li>骨折</li>
+                <li>颈肩腰腿痛</li>
+                <li>骨性关节炎</li>
+                <li>影像学适用场景</li>
+              </ul>
+              <p class="subj-note">每个病种抓两条线：<strong>诊断要点</strong>和<strong>功能障碍</strong>；影像学重点记 X 线 / CT / MRI 各自适合看什么。</p>
+            </section>
+
+            <section class="card">
+              <div class="subj-head">
+                <h3 class="subj-name">专业知识</h3>
+                <div class="subj-pct"><span class="num tnum">35%</span><p class="cap">精力占比 · 最重的一科</p></div>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:35%"></div></div>
+              <ul class="disc">
+                <li>肌力评定</li>
+                <li>肌张力评定</li>
+                <li>关节活动度评定</li>
+                <li>ADL 评定</li>
+                <li>电疗 / 光疗 / 超声 / 牵引</li>
+                <li>关节松动术</li>
+                <li>肌力训练</li>
+                <li>平衡与协调训练</li>
+                <li>步行训练</li>
+                <li>Brunnstrom</li>
+                <li>Bobath</li>
+                <li>PNF</li>
+                <li>作业疗法</li>
+              </ul>
+              <p class="subj-note">评定类记分级标准和正常值；物理因子记适应证与禁忌证的对照；三大神经促进技术记各自的核心手法与适用分期。</p>
+            </section>
+
+            <section class="card">
+              <div class="subj-head">
+                <h3 class="subj-name">专业实践能力</h3>
+                <div class="subj-pct"><span class="num tnum">25%</span><p class="cap">精力占比</p></div>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
+              <ul class="disc">
+                <li>评定操作要点</li>
+                <li>治疗操作要点</li>
+                <li>仪器操作规程</li>
+                <li>仪器禁忌证</li>
+                <li>脑卒中案例</li>
+                <li>骨科术后案例</li>
+              </ul>
+              <p class="subj-note">这一科多为案例题：先用「案例五步法」把题干拆开，再套操作要点和禁忌，命中率会稳很多。</p>
+            </section>
           </div>
-          <p class="subj-note">肌肉起止点与神经支配、关节结构与运动方向、发育里程碑是最爱考的细节，多用对比表记。</p>
         </section>
+      </main>
 
-        <section class="card subj-card">
-          <h3>相关专业知识 <span class="pill grey">精力 15%</span></h3>
-          <div class="chips">
-            <span class="chip">脑卒中</span>
-            <span class="chip">脊髓损伤</span>
-            <span class="chip">骨折</span>
-            <span class="chip">颈肩腰腿痛</span>
-            <span class="chip">骨性关节炎</span>
-            <span class="chip">影像学适用场景</span>
-          </div>
-          <p class="subj-note">每个病种抓两条线：<strong style="color:var(--text)">诊断要点</strong>和<strong style="color:var(--text)">功能障碍</strong>；影像学重点记 X 线 / CT / MRI 各自适合看什么。</p>
-        </section>
-
-        <section class="card subj-card">
-          <h3>专业知识 <span class="pill">精力 35% · 最重的一科</span></h3>
-          <div class="chips">
-            <span class="chip">肌力评定</span>
-            <span class="chip">肌张力评定</span>
-            <span class="chip">关节活动度评定</span>
-            <span class="chip">ADL 评定</span>
-            <span class="chip">电疗 / 光疗 / 超声 / 牵引</span>
-            <span class="chip">关节松动术</span>
-            <span class="chip">肌力训练</span>
-            <span class="chip">平衡与协调训练</span>
-            <span class="chip">步行训练</span>
-            <span class="chip">Brunnstrom</span>
-            <span class="chip">Bobath</span>
-            <span class="chip">PNF</span>
-            <span class="chip">作业疗法</span>
-          </div>
-          <p class="subj-note">评定类记分级标准和正常值；物理因子记适应证与禁忌证的对照；三大神经促进技术记各自的核心手法与适用分期。</p>
-        </section>
-
-        <section class="card subj-card">
-          <h3>专业实践能力 <span class="pill grey">精力 25%</span></h3>
-          <div class="chips">
-            <span class="chip">评定操作要点</span>
-            <span class="chip">治疗操作要点</span>
-            <span class="chip">仪器操作规程</span>
-            <span class="chip">仪器禁忌证</span>
-            <span class="chip">脑卒中案例</span>
-            <span class="chip">骨科术后案例</span>
-          </div>
-          <p class="subj-note">这一科多为案例题：先用下面的五步法把题干拆开，再套操作要点和禁忌，命中率会稳很多。</p>
-        </section>
-
-        <section class="card">
-          <h2>案例五步法</h2>
-          <p class="dim" style="font-size:14.5px">实践能力科的案例题别急着看选项，按这个顺序拆题干：</p>
-          <div class="case-flow">
-            <div class="case-step"><span class="cn">1</span><div><span class="ct">读病史</span><div class="cd">年龄、发病时间、病程阶段，先定大背景</div></div></div>
-            <div class="case-step"><span class="cn">2</span><div><span class="ct">抓阳性体征与影像</span><div class="cd">题干给的每个异常值和影像描述都是线索</div></div></div>
-            <div class="case-step"><span class="cn">3</span><div><span class="ct">定诊断</span><div class="cd">病史 + 体征 + 影像对上，诊断基本就出来了</div></div></div>
-            <div class="case-step"><span class="cn">4</span><div><span class="ct">列功能障碍</span><div class="cd">运动、感觉、言语、ADL 哪些受损，逐项列</div></div></div>
-            <div class="case-step"><span class="cn">5</span><div><span class="ct">选评定 → 定方案</span><div class="cd">先选对应的评定方法，再定治疗方案与禁忌</div></div></div>
-          </div>
+      <!-- ========== 案例五步法 ========== -->
+      <main class="page view" id="view-case">
+        <button type="button" class="back-btn" data-go="home">← 回到总览</button>
+        <section class="card mt-card">
+          <h2 class="sec-title">案例五步法</h2>
+          <p class="intro" style="margin-top:8px">专业实践能力科的案例题别急着看选项，按这个顺序拆题干：</p>
+          <p class="chip-flow">
+            <span class="cf-step">读病史</span><span class="cf-arrow">→</span>
+            <span class="cf-step">抓阳性体征与影像</span><span class="cf-arrow">→</span>
+            <span class="cf-step">定诊断</span><span class="cf-arrow">→</span>
+            <span class="cf-step">列功能障碍</span><span class="cf-arrow">→</span>
+            <span class="cf-step">选评定</span><span class="cf-arrow">→</span>
+            <span class="cf-step">定方案</span>
+          </p>
+          <ol class="steps" style="margin-top:16px">
+            <li><span class="step-n">1</span><div><p class="step-t">读病史</p><p class="step-d">年龄、发病时间、病程阶段，先定大背景</p></div></li>
+            <li><span class="step-n">2</span><div><p class="step-t">抓阳性体征与影像</p><p class="step-d">题干给的每个异常值和影像描述都是线索</p></div></li>
+            <li><span class="step-n">3</span><div><p class="step-t">定诊断</p><p class="step-d">病史 + 体征 + 影像对上，诊断基本就出来了</p></div></li>
+            <li><span class="step-n">4</span><div><p class="step-t">列功能障碍</p><p class="step-d">运动、感觉、言语、ADL 哪些受损，逐项列</p></div></li>
+            <li><span class="step-n">5</span><div><p class="step-t">选评定 → 定方案</p><p class="step-d">先选对应的评定方法，再定治疗方案与禁忌</p></div></li>
+          </ol>
         </section>
       </main>
 
       <!-- ========== 关键日期 ========== -->
       <main class="page view" id="view-dates">
-        <button type="button" class="back-btn" data-go="home">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-          回到总览
-        </button>
-        <h1>关键日期（全国统一）</h1>
-        <p class="dim small" style="margin-bottom:6px">2027 年度卫生专业技术资格考试官方安排。现场确认的时间与地点按你报名地的通知为准。</p>
+        <button type="button" class="back-btn" data-go="home">← 回到总览</button>
+        <section class="card mt-card">
+          <h2 class="sec-title">关键日期</h2>
+          <p class="intro" style="margin-top:8px">2027 年度卫生专业技术资格考试官方安排（全国统一）。现场确认的时间与地点按你报名地的通知为准。</p>
 
-        <section class="card">
-          <div class="tl" id="timeline">
-            <div class="tl-item" data-milestone="2026-12-15">
-              <div class="tl-date">12 月 2—15 日</div>
-              <div class="tl-body"><strong>网上报名</strong><div class="dim">2026 年 12 月 2—15 日，在中国卫生人才网报名；随后按报名地通知完成现场确认。</div></div>
-            </div>
-            <div class="tl-item" data-milestone="2027-02-24">
-              <div class="tl-date">2 月 15—24 日</div>
-              <div class="tl-body"><strong>网上缴费</strong><div class="dim">2027 年 2 月 15—24 日。逾期未缴视为放弃报名，这个窗口没有补缴。</div></div>
-            </div>
-            <div class="tl-item" data-milestone="2027-04-01">
-              <div class="tl-date">4 月 1—25 日</div>
-              <div class="tl-body"><strong>准考证打印</strong><div class="dim">2027 年 4 月 1—25 日开放打印，上面有你的具体考试时间和考场，打印后先核对一遍。</div></div>
-            </div>
-            <div class="tl-item" data-milestone="2027-04-10">
-              <div class="tl-date">4 月 10 日起</div>
-              <div class="tl-body"><strong>考试</strong><div class="dim">2027 年 4 月 10、11、17、18、24、25 日举行；康复医学治疗技术（士）为人机对话，你的具体场次以准考证为准。</div></div>
-            </div>
-          </div>
-        </section>
+          <h3 class="h3" style="margin-top:16px">备考节点</h3>
+          <ul class="divide" id="timeline">
+            <li data-milestone="2026-12-15">
+              <div class="ms-row">
+                <span class="ms-date tnum">12 月 2—15 日</span>
+                <div>
+                  <p class="ms-title">网上报名 <span class="badge solid" data-next-badge hidden>下一个</span></p>
+                  <p class="ms-desc">2026 年 12 月 2—15 日，在中国卫生人才网报名；随后按报名地通知完成现场确认。</p>
+                </div>
+              </div>
+            </li>
+            <li data-milestone="2027-02-24">
+              <div class="ms-row">
+                <span class="ms-date tnum">2 月 15—24 日</span>
+                <div>
+                  <p class="ms-title">网上缴费 <span class="badge solid" data-next-badge hidden>下一个</span></p>
+                  <p class="ms-desc">2027 年 2 月 15—24 日。逾期未缴视为放弃报名，这个窗口没有补缴。</p>
+                </div>
+              </div>
+            </li>
+            <li data-milestone="2027-04-01">
+              <div class="ms-row">
+                <span class="ms-date tnum">4 月 1—25 日</span>
+                <div>
+                  <p class="ms-title">准考证打印 <span class="badge solid" data-next-badge hidden>下一个</span></p>
+                  <p class="ms-desc">2027 年 4 月 1—25 日开放打印，上面有你的具体考试时间和考场，打印后先核对一遍。</p>
+                </div>
+              </div>
+            </li>
+            <li data-milestone="2027-04-10">
+              <div class="ms-row">
+                <span class="ms-date tnum">4 月 10 日起</span>
+                <div>
+                  <p class="ms-title">考试 <span class="badge solid" data-next-badge hidden>下一个</span></p>
+                  <p class="ms-desc">2027 年 4 月 10、11、17、18、24、25 日举行；康复医学治疗技术（士）为人机对话，你的具体场次以准考证为准。</p>
+                </div>
+              </div>
+            </li>
+          </ul>
 
-        <section class="card">
-          <h2>合格规则</h2>
-          <ul style="margin:0;padding-left:18px;color:var(--dim);font-size:14.5px">
-            <li style="margin:4px 0"><strong style="color:var(--text)">每科 60 分合格</strong>：基础知识、相关专业知识、专业知识、专业实践能力四科，满分均为 100 分。</li>
-            <li style="margin:4px 0"><strong style="color:var(--text)">成绩两年滚动</strong>：连续两个考试年度内通过全部四科即可；第一年过的科目，第二年不用重考。</li>
-            <li style="margin:4px 0">所以策略上<strong style="color:var(--text)">不偏科</strong>：四科都过线，比单科高分更重要——这也是每周轮转、不落下任何一科的原因。</li>
+          <h3 class="h3" style="margin-top:20px">合格规则</h3>
+          <ul class="disc">
+            <li><strong style="color:var(--text)">每科 60 分合格</strong>：基础知识、相关专业知识、专业知识、专业实践能力四科，满分均为 100 分。</li>
+            <li><strong style="color:var(--text)">成绩两年滚动</strong>：连续两个考试年度内通过全部四科即可；第一年过的科目，第二年不用重考。</li>
+            <li>所以策略上<strong style="color:var(--text)">不偏科</strong>：四科都过线，比单科高分更重要——这也是每周轮转、不落下任何一科的原因。</li>
           </ul>
         </section>
 
@@ -726,6 +736,7 @@
         var PHASE3_START = d(2027, 3, 27); // 考前两周
         var ROT_START = d(2026, 12, 14); // 第一阶段第 1 周周一
         var SUBJECTS = ["基础知识", "相关专业知识", "专业知识", "专业实践能力"];
+        var WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
 
         var now = new Date();
         var daysLeft = Math.max(0, diffDays(now, EXAM_FIRST));
@@ -747,8 +758,16 @@
         /* ---------- 总览填充 ---------- */
         function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
         setText("daysLeft", String(daysLeft));
-        setText("phasePill", "当前阶段：" + phaseName);
-        setText("focusPill", "本周主攻：" + focus);
+        setText("countUnit", daysLeft > 0 ? "天后开考" : "今天就是考试日");
+
+        // 当前焦点（与私人版 Hero 同款单行文案：阶段 + 本周主攻）
+        var heroFocus;
+        if (phase === 3) heroFocus = "冲刺收官期：" + focus;
+        else if (phase === 2) heroFocus = "套卷强化期：" + focus;
+        else if (phase === 0) heroFocus = "报名准备期：本周主攻" + focus;
+        else if (weekIndex >= 8) heroFocus = "本周主攻：机动补弱（系统轮转第 " + (weekIndex + 1) + " 周）";
+        else heroFocus = "本周主攻：" + focus + "（系统轮转第 " + (weekIndex + 1) + " 周）";
+        setText("focusValue", heroFocus);
 
         var MILESTONES = [
           { date: d(2026, 12, 15), label: "网上报名截止", when: "2026 年 12 月 15 日" },
@@ -760,34 +779,42 @@
         for (var i = 0; i < MILESTONES.length; i++) {
           if (diffDays(now, MILESTONES[i].date) >= 0) { next = MILESTONES[i]; break; }
         }
-        var nextEl = document.getElementById("nextDate");
-        if (nextEl) {
-          if (next) {
-            var left = diffDays(now, next.date);
-            nextEl.innerHTML = "下一个关键节点：<strong>" + next.label + "</strong> · " + next.when +
-              (left === 0 ? "（就是今天）" : "（还有 " + left + " 天）");
-          } else {
-            nextEl.innerHTML = "考试已经开始，<strong>祝顺利拿证</strong>。";
-          }
+        if (next) {
+          var left = diffDays(now, next.date);
+          setText("nextTitle", next.label);
+          setText("nextMeta",
+            (next.date.getMonth() + 1) + "月" + next.date.getDate() + "日 · 周" + WEEKDAYS[next.date.getDay()] +
+            (left === 0 ? " · 就是今天" : " · 还有 " + left + " 天"));
+        } else {
+          setText("nextTitle", "考试已经开始");
+          setText("nextMeta", "祝顺利拿证");
         }
 
         // 关键日期页：给下一个节点打标
         if (next) {
-          var items = document.querySelectorAll("#timeline .tl-item");
+          var items = document.querySelectorAll("#timeline > li");
           items.forEach(function (it) {
             var ms = it.getAttribute("data-milestone");
             var parts = ms.split("-");
             var md = d(+parts[0], +parts[1], +parts[2]);
-            if (md.getTime() === startOfDay(next.date).getTime()) it.classList.add("next");
+            if (md.getTime() === startOfDay(next.date).getTime()) {
+              var b = it.querySelector("[data-next-badge]");
+              if (b) b.hidden = false;
+            }
           });
         }
 
-        /* ---------- 阶段卡高亮 ---------- */
-        document.querySelectorAll(".phase-card").forEach(function (card) {
-          if (+card.getAttribute("data-phase") === phase) {
-            card.classList.add("current");
-            var tag = card.querySelector("[data-current-tag]");
-            if (tag) tag.hidden = false;
+        /* ---------- 阶段状态徽章（进行中=蓝、已结束=绿、未开始=灰） ---------- */
+        document.querySelectorAll(".phase-item").forEach(function (item) {
+          var n = +item.getAttribute("data-phase");
+          var badge = item.querySelector("[data-badge]");
+          if (phase > 0 && n === phase) {
+            item.classList.add("current");
+            if (badge) { badge.textContent = "进行中"; badge.className = "badge solid"; }
+          } else if (phase > 0 && n < phase) {
+            if (badge) { badge.textContent = "已结束"; badge.className = "badge ok"; }
+          } else {
+            if (badge) { badge.textContent = "未开始"; badge.className = "badge grey"; }
           }
         });
 
@@ -801,10 +828,10 @@
             var subj = w === 8 ? "机动补弱" : SUBJECTS[w % 4];
             var round = w < 4 ? "第一轮" : (w < 8 ? "第二轮" : "挑最弱一科补");
             var isCurrent = phase === 1 && weekIndex === w;
-            html += '<div class="rot-row' + (isCurrent ? " current" : "") + '">' +
-              '<span class="wk">第 ' + (w + 1) + ' 周</span>' +
-              '<span><span class="subj">' + subj + '</span> <span class="dt">' + round + "</span></span>" +
-              '<span class="dt tnum">' + fmtMD(ws) + "–" + fmtMD(we) + "</span></div>";
+            html += '<li class="rot-item' + (isCurrent ? " current" : "") + '">' +
+              '<span class="rot-line">第 ' + (w + 1) + " 周 · " + subj +
+              (isCurrent ? ' <span class="badge solid">本周</span>' : "") + "</span>" +
+              '<span class="rot-sub tnum">' + fmtMD(ws) + "–" + fmtMD(we) + " · " + round + "</span></li>";
           }
           rot.innerHTML = html;
         }
@@ -821,13 +848,19 @@
         setText("wFocus", focus);
         setText("wFocusShort", focusShort);
 
-        /* ---------- 界面切换 ---------- */
+        /* ---------- 界面切换（点按带 10ms 震动，与私人版一致） ---------- */
+        function tapFeedback() {
+          try {
+            if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate(10);
+          } catch (e) {}
+        }
         var views = {};
         document.querySelectorAll(".view").forEach(function (v) {
           views[v.id.replace("view-", "")] = v;
         });
         var navBtns = document.querySelectorAll("[data-nav]");
         function show(name) {
+          tapFeedback();
           Object.keys(views).forEach(function (k) {
             var v = views[k];
             if (k === name) {
