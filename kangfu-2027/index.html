@@ -65,8 +65,13 @@
       /* ===== 按压反馈（与私人版一致）：按下缩小 + 提亮 + 边框变蓝，松手回弹 ===== */
       button {
         -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
         font-family: inherit;
         cursor: pointer;
+      }
+      [data-nav], [data-go] {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
       }
       button:not(:disabled) {
         transition:
@@ -84,6 +89,31 @@
       .entry-card:not(:disabled):active {
         border-color: var(--accent);
         box-shadow: 0 0 0 2px var(--accent), var(--shadow-card);
+      }
+      /* JS 驱动的按压态（WebView 里 :active 不可靠，改用 .is-pressed）：
+         pointerdown 一落下就加上，肉眼可见后再切界面，切换/松手后清除 */
+      button:not(:disabled).is-pressed {
+        transform: scale(0.96);
+        filter: brightness(1.25);
+        border-color: var(--accent);
+      }
+      .entry-card.is-pressed {
+        background: var(--surface-alt);
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px var(--accent), var(--shadow-card);
+      }
+      .topnav button.is-pressed {
+        background: var(--surface-alt);
+        color: var(--text);
+      }
+      .topnav button.active.is-pressed {
+        background: var(--accent);
+        color: var(--on-accent);
+        filter: brightness(1.25);
+      }
+      .back-btn.is-pressed {
+        background: var(--surface-alt);
+        color: var(--text);
       }
       button, [role="button"] { min-height: 2rem; }
 
@@ -848,19 +878,45 @@
         setText("wFocus", focus);
         setText("wFocusShort", focusShort);
 
-        /* ---------- 界面切换（点按带 10ms 震动，与私人版一致） ---------- */
+        /* ---------- 按压反馈（JS 驱动，WebView 里也肉眼可见） ----------
+           pointerdown 一落下：立刻加 .is-pressed（缩小+提亮+蓝边）并震动 10ms；
+           切换不在按下瞬间发生，等 pointerup/click 后再延迟约 150ms，
+           让按压态先被看见，然后才播切换动画；切换或松手后清掉 .is-pressed。 */
+        var PRESS_DELAY = 150;
         function tapFeedback() {
           try {
             if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate(10);
           } catch (e) {}
         }
+        function clearPressed() {
+          document.querySelectorAll(".is-pressed").forEach(function (el) {
+            el.classList.remove("is-pressed");
+          });
+        }
+        document.querySelectorAll("button, [data-nav], [data-go]").forEach(function (el) {
+          el.addEventListener("pointerdown", function () {
+            el.classList.add("is-pressed");
+            tapFeedback();
+          });
+          el.addEventListener("pointercancel", function () {
+            el.classList.remove("is-pressed");
+          });
+          el.addEventListener("pointerleave", function () {
+            el.classList.remove("is-pressed");
+          });
+          el.addEventListener("pointerup", function () {
+            // 松手后按压态再停留一小会儿再消失，避免一闪而过看不见；
+            // 导航/入口的切换本身也延迟到 PRESS_DELAY，时序对齐。
+            setTimeout(function () { el.classList.remove("is-pressed"); }, PRESS_DELAY);
+          });
+        });
         var views = {};
         document.querySelectorAll(".view").forEach(function (v) {
           views[v.id.replace("view-", "")] = v;
         });
         var navBtns = document.querySelectorAll("[data-nav]");
         function show(name) {
-          tapFeedback();
+          clearPressed();
           Object.keys(views).forEach(function (k) {
             var v = views[k];
             if (k === name) {
@@ -877,11 +933,22 @@
           });
           window.scrollTo(0, 0);
         }
+        var pendingShow = null;
+        function scheduleShow(name, el) {
+          if (el && !el.classList.contains("is-pressed")) {
+            el.classList.add("is-pressed"); // 键盘/无指针触发时补上按压态
+          }
+          if (pendingShow) clearTimeout(pendingShow);
+          pendingShow = setTimeout(function () {
+            pendingShow = null;
+            show(name);
+          }, PRESS_DELAY);
+        }
         navBtns.forEach(function (b) {
-          b.addEventListener("click", function () { show(b.getAttribute("data-nav")); });
+          b.addEventListener("click", function () { scheduleShow(b.getAttribute("data-nav"), b); });
         });
         document.querySelectorAll("[data-go]").forEach(function (b) {
-          b.addEventListener("click", function () { show(b.getAttribute("data-go")); });
+          b.addEventListener("click", function () { scheduleShow(b.getAttribute("data-go"), b); });
         });
       })();
     </script>
